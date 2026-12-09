@@ -118,40 +118,40 @@ Proof.
 by apply/setP=> x; rewrite !inE; apply/negP=> /bigcupP[?]; rewrite inE.
 Qed.
 
-Lemma whites_blacksF x e : x \in whites e -> x \in blacks e = false.
+Lemma whites_blacksF x e : x \in whites e -> (x \in blacks e) = false.
 Proof. by rewrite whitesE graysE !inE; case: (x \in blacks _). Qed.
 
-Lemma whites_stackF x e : x \in whites e -> x \in stack e = false.
+Lemma whites_stackF x e : x \in whites e -> (x \in stack e) = false.
 Proof.
 by rewrite whitesE graysE !inE andbC; case: (x \in stack _); rewrite //= orNb.
 Qed.
 
-Lemma whites_graysF x e : x \in whites e -> x \in grays e = false.
+Lemma whites_graysF x e : x \in whites e -> (x \in grays e) = false.
 Proof. by rewrite whitesE !inE; case: (x \in grays e). Qed.
 
 Lemma grays_stack x e : x \in grays e -> x \in stack e.
 Proof. by rewrite graysE !inE andbC; case: (x \in stack _). Qed.
 
-Lemma stack_whitesF x e : x \in stack e -> x \in whites e = false.
+Lemma stack_whitesF x e : x \in stack e -> (x \in whites e) = false.
 Proof. by rewrite whitesE graysE !inE => ->; case: (_ \in _). Qed.
 
 Lemma stack_sccsF x e : wf_env e -> x \in stack e ->
-  x \in cover (esccs e) = false.
+  (x \in cover (esccs e)) = false.
 Proof. by case/colorP. Qed.
 
-Lemma blacks_whitesF x e : x \in blacks e -> x \in whites e = false.
+Lemma blacks_whitesF x e : x \in blacks e -> (x \in whites e) = false.
 Proof. by rewrite whitesE graysE !inE => ->. Qed.
 
 Lemma grays_blacksF x e : wf_env e -> x \in grays e ->
-   x \in blacks e = false.
+   (x \in blacks e) = false.
 Proof. by case/colorP. Qed.
 
 Lemma grays_sccsF x e : wf_env e -> x \in grays e ->
-   x \in cover (esccs e) = false.
+   (x \in cover (esccs e)) = false.
 Proof. by case/colorP. Qed.
 
 Lemma sccs_stackF x e : wf_env e ->
-  x \in cover (esccs e) -> x \in stack e = false.
+  x \in cover (esccs e) -> (x \in stack e) = false.
 Proof. by case/colorP. Qed.
 
 Lemma sccs_blacks x e : wf_env e -> x \in cover (esccs e) -> x \in blacks e.
@@ -675,7 +675,7 @@ have wreachex : wreach e x = x |: \bigcup_(y in [set y in successors x])
   by rewrite !inE eq_sym neq_xy yw yz /= ihp.
 have m2_min : minn m m1 = \min_(y in wreach e x) @inord #|V| (rank y (stack e1)).
   by rewrite wreachex bigmin_setU big_set1 //= /m rkx ord_rank // m_min.
-have succ_whiteF z : z \in successors x -> z \in whites e1 = false.
+have succ_whiteF z : z \in successors x -> (z \in whites e1) = false.
   move=> z_successor; apply/negbTE.
   rewrite whites1 whites_add_stack !inE !negb_and !negbK.
   by rewrite (appP bigcupP idP) //; exists z; rewrite !inE.

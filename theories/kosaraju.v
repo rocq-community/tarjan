@@ -600,7 +600,7 @@ Lemma pdfs_connect s x :
   x \in s ->
   let (s1, l1) := pdfs (s, [::]) x in
   [/\ uniq l1, s1 = s :\: [set x in l1], l1 \subset s &
-      forall y, y \in l1 = x -[[pred u in s]]-> y].
+      forall y, (y \in l1) = x -[[pred u in s]]-> y].
 Proof.
 move=> xIs.
 set p := (_, _).

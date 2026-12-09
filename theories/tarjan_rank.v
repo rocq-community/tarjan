@@ -105,24 +105,24 @@ Proof.
 by apply/setP=> x; rewrite !inE; apply/negP=> /bigcupP[?]; rewrite inE.
 Qed.
 
-Lemma whites_blacksF x e : x \in whites e -> x \in blacks e = false.
+Lemma whites_blacksF x e : x \in whites e -> (x \in blacks e) = false.
 Proof. by rewrite !inE; case: (x \in blacks _). Qed.
 
-Lemma whites_stackF x e : x \in whites e -> x \in stack e = false.
+Lemma whites_stackF x e : x \in whites e -> (x \in stack e) = false.
 Proof. by rewrite !inE andbC; case: (x \in stack _); rewrite //= orNb. Qed.
 
-Lemma whites_graysF x e : x \in whites e -> x \in grays e = false.
+Lemma whites_graysF x e : x \in whites e -> (x \in grays e) = false.
 Proof. by rewrite !inE andbC; case: (x \in stack _); rewrite //= orNb. Qed.
 
 Lemma grays_stack x e : x \in grays e -> x \in stack e.
 Proof. by rewrite !inE andbC; case: (x \in stack _). Qed.
 
 Lemma grays_sccsF x e : wf_env e -> x \in grays e ->
-   x \in cover (esccs e) = false.
+   (x \in cover (esccs e)) = false.
 Proof. by case/colorP. Qed.
 
 Lemma sccs_stackF x e : wf_env e ->
-  x \in cover (esccs e) -> x \in stack e = false.
+  x \in cover (esccs e) -> (x \in stack e) = false.
 Proof. by case/colorP. Qed.
 
 Lemma whites_add_stack x e : whites (add_stack x e) = whites e :\ x.

@@ -150,10 +150,10 @@ Qed.
 (* Well formed env *)
 (*******************)
 
-Lemma num_le_infty e x : num e x <= infty = (x \in visited e).
+Lemma num_le_infty e x : (num e x <= infty) = (x \in visited e).
 Proof. by rewrite inE. Qed.
 
-Lemma num_lt_sn e x : num e x < sn e = (x \in stack e).
+Lemma num_lt_sn e x : (num e x < sn e) = (x \in stack e).
 Proof. by rewrite inE. Qed.
 
 Lemma visited_visit e x : visited (visit x e) = x |: visited e.
