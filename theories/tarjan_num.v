@@ -90,24 +90,24 @@ Proof.
 by apply/setP=> x; rewrite !inE; apply/negP=> /bigcupP[?]; rewrite inE.
 Qed.
 
-Lemma white_blackF x e : x \in white e -> x \in black e = false.
+Lemma white_blackF x e : x \in white e -> (x \in black e) = false.
 Proof. by rewrite whiteE grayE !inE; case: (x \in black _). Qed.
 
-Lemma white_stackF x e : x \in white e -> x \in stack e = false.
+Lemma white_stackF x e : x \in white e -> (x \in stack e) = false.
 Proof.
 by rewrite whiteE grayE !inE andbC; case: (x \in stack _); rewrite //= orNb.
 Qed.
 
-Lemma white_grayF x e : x \in white e -> x \in gray e = false.
+Lemma white_grayF x e : x \in white e -> (x \in gray e) = false.
 Proof. by rewrite whiteE !inE; case: (x \in gray e). Qed.
 
 Lemma gray_stack x e : x \in gray e -> x \in stack e.
 Proof. by rewrite grayE !inE andbC; case: (x \in stack _). Qed.
 
-Lemma stack_whiteF x e : x \in stack e -> x \in white e = false.
+Lemma stack_whiteF x e : x \in stack e -> (x \in white e) = false.
 Proof. by rewrite whiteE grayE !inE => ->; case: (_ \in _). Qed.
 
-Lemma black_whiteF x e : x \in black e -> x \in white e = false.
+Lemma black_whiteF x e : x \in black e -> (x \in white e) = false.
 Proof. by rewrite whiteE grayE !inE => ->. Qed.
 
 Lemma white_add_stack x e : white (add_stack x e) = white e :\ x.
@@ -206,19 +206,19 @@ by constructor; rewrite whiteE grayE !inE x_black x_stack.
 Qed.
 
 Lemma stack_sccsF x e : wf_color e -> x \in stack e ->
-  x \in cover (esccs e) = false.
+  (x \in cover (esccs e)) = false.
 Proof. by case/color4P. Qed.
 
 Lemma gray_blackF x e : wf_color e -> x \in gray e ->
-   x \in black e = false.
+   (x \in black e) = false.
 Proof. by case/color4P. Qed.
 
 Lemma gray_sccsF x e : wf_color e -> x \in gray e ->
-   x \in cover (esccs e) = false.
+   (x \in cover (esccs e)) = false.
 Proof. by case/color4P. Qed.
 
 Lemma sccs_stackF x e : wf_color e ->
-  x \in cover (esccs e) -> x \in stack e = false.
+  x \in cover (esccs e) -> (x \in stack e) = false.
 Proof. by case/color4P. Qed.
 
 Lemma sccs_black x e : wf_color e -> x \in cover (esccs e) -> x \in black e.
@@ -795,7 +795,7 @@ have m2_min : minn m m1 = \min_(y in wreach e x) @inord infty (num e1 y).
   rewrite wreachex bigmin_setU big_set1 //= /m -m_min; congr (minn _ _).
   rewrite (subenv_num sube1) ?mem_head//= ffunE/= eqxx.
   by rewrite inordK// ltnS sn_small.
-have succ_whiteF z : z \in successors x -> z \in white e1 = false.
+have succ_whiteF z : z \in successors x -> (z \in white e1) = false.
   move=> z_successor; apply/negbTE.
   rewrite white1 white_add_stack !inE !negb_and !negbK.
   by rewrite (appP bigcupP idP) //; exists z; rewrite !inE.
