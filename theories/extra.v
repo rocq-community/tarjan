@@ -223,7 +223,7 @@ Hint Resolve trivIset_sccs : core.
 
 Notation scc_of := (pblock sccs).
 
-Lemma mem_scc x y : x \in scc_of y = symconnect y x.
+Lemma mem_scc x y : (x \in scc_of y) = symconnect y x.
 Proof.
 by rewrite pblock_equivalence_partition // => ?*; apply: symconnect_equiv.
 Qed.
